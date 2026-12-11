@@ -4,9 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
-<title>Shameera Portfolio</title>
+<title>Shameera Gurusheed Z | Co-Founder @ Citizen AI</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 
@@ -14,12 +14,16 @@
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family:'Poppins',sans-serif;
+    font-family:'Outfit',sans-serif;
     scroll-behavior:smooth;
 }
 
 body{
-    background:#050816;
+    background:#03120D;
+    background-image:
+        radial-gradient(ellipse 120% 60% at 10% 0%, rgba(20,110,80,0.35), transparent 60%),
+        radial-gradient(ellipse 90% 50% at 100% 40%, rgba(15,90,65,0.25), transparent 60%);
+    background-attachment:fixed;
     color:white;
     transition:0.4s;
 }
@@ -27,7 +31,8 @@ body{
 /* LIGHT MODE */
 
 body.light{
-    background:#f4f7fb;
+    background:#eef6f2;
+    background-image:none;
     color:#111827;
 }
 
@@ -53,7 +58,7 @@ body.light .info-box{
 
 nav{
     width:100%;
-    background:#071126;
+    background:#04180F;
     padding:15px 7%;
     display:flex;
     justify-content:space-between;
@@ -81,7 +86,7 @@ nav{
 }
 
 .nav-text p{
-    color:#94a3b8;
+    color:#9DB8AD;
     font-size:14px;
 }
 
@@ -92,7 +97,7 @@ nav{
 }
 
 .toggle-btn{
-    background:#111b34;
+    background:#0C2E23;
     border:none;
     color:white;
     font-size:20px;
@@ -113,7 +118,11 @@ nav{
 }
 
 .hero-card{
-    background:#091225;
+    background:
+        linear-gradient(160deg, rgba(3,18,13,0.55) 0%, rgba(3,18,13,0.85) 70%),
+        linear-gradient(115deg, #04170F 0%, #0B4A35 22%, #03140E 38%, #127A55 52%, #052A1D 66%, #0E5E43 82%, #03120D 100%);
+    border:1px solid rgba(63,214,154,0.25);
+    box-shadow:0 25px 60px rgba(0,0,0,0.45);
     border-radius:30px;
     padding:40px;
 }
@@ -124,34 +133,34 @@ nav{
 }
 
 .hero-card h1 span{
-    color:#7cf6c8;
+    color:#3FD69A;
 }
 
 .hero-card h3{
-    color:#7cf6c8;
+    color:#3FD69A;
     margin-bottom:35px;
     line-height:1.7;
     font-size:28px;
 }
 
 .info-box{
-    background:#111b34;
+    background:#0C2E23;
     padding:18px 25px;
     border-radius:18px;
     margin-bottom:18px;
-    color:#cbd5e1;
+    color:#D3E3DC;
     font-size:18px;
 }
 
 .info-box a{
-    color:#7cf6c8;
+    color:#3FD69A;
     text-decoration:none;
 }
 
 .about-text{
     margin-top:35px;
     line-height:2;
-    color:#d1d5db;
+    color:#D3E3DC;
     font-size:18px;
 }
 
@@ -164,7 +173,7 @@ section{
 .section-title{
     text-align:center;
     font-size:45px;
-    color:#7cf6c8;
+    color:#3FD69A;
     margin-bottom:60px;
 }
 
@@ -178,22 +187,90 @@ section{
 }
 
 .skill{
-    background:#111b34;
+    background:#0C2E23;
     padding:15px 25px;
     border-radius:40px;
-    border:1px solid #7cf6c8;
+    border:1px solid #3FD69A;
     transition:0.3s;
 }
 
 .skill:hover{
-    background:#7cf6c8;
+    background:#3FD69A;
     color:black;
+}
+
+/* EXPERIENCE */
+
+.role-tag{
+    display:inline-block;
+    background:#0C2E23;
+    color:#3FD69A;
+    border:1px solid #3FD69A;
+    padding:6px 18px;
+    border-radius:40px;
+    font-size:15px;
+    margin-bottom:20px;
+}
+
+.exp-list{
+    list-style:none;
+    max-width:850px;
+    margin:0 auto 30px;
+    text-align:left;
+}
+
+.exp-list li{
+    background:#0C2E23;
+    padding:16px 22px;
+    border-radius:16px;
+    margin-bottom:14px;
+    color:#D3E3DC;
+    font-size:17px;
+    line-height:1.7;
+}
+
+.exp-list li strong{
+    color:#3FD69A;
+}
+
+.btn-link{
+    display:inline-block;
+    background:#3FD69A;
+    color:#03120D;
+    padding:12px 28px;
+    border-radius:40px;
+    text-decoration:none;
+    font-weight:600;
+    margin:6px;
+}
+
+body.light .exp-list li,
+body.light .role-tag{
+    background:#eef2f7;
+    color:#374151;
+}
+
+/* HEADINGS FONT */
+
+.hero-card h1,
+.section-title,
+.project-title h2,
+.nav-text h2,
+.video-box h3{
+    font-family:'Playfair Display',serif;
+    letter-spacing:0.5px;
+}
+
+.project-card,
+.cert-card,
+.contact-box{
+    border:1px solid rgba(63,214,154,0.15);
 }
 
 /* PROJECT CARD */
 
 .project-card{
-    background:#091225;
+    background:#072219;
     padding:35px;
     border-radius:30px;
     margin-bottom:60px;
@@ -205,13 +282,13 @@ section{
 }
 
 .project-title h2{
-    color:#7cf6c8;
+    color:#3FD69A;
     font-size:35px;
     margin-bottom:15px;
 }
 
 .project-title p{
-    color:#cbd5e1;
+    color:#D3E3DC;
     line-height:1.9;
     font-size:18px;
 }
@@ -225,7 +302,7 @@ section{
 }
 
 .gallery-item{
-    background:#111b34;
+    background:#0C2E23;
     border-radius:20px;
     overflow:hidden;
     transition:0.4s;
@@ -234,7 +311,7 @@ section{
 
 .gallery-item:hover{
     transform:translateY(-10px);
-    border-color:#7cf6c8;
+    border-color:#3FD69A;
 }
 
 .gallery-item img{
@@ -256,7 +333,7 @@ section{
 }
 
 .video-box h3{
-    color:#7cf6c8;
+    color:#3FD69A;
     margin-bottom:20px;
     font-size:30px;
 }
@@ -265,7 +342,7 @@ video{
     width:100%;
     max-width:950px;
     border-radius:25px;
-    border:3px solid #7cf6c8;
+    border:3px solid #3FD69A;
 }
 
 /* CERTIFICATES */
@@ -277,7 +354,7 @@ video{
 }
 
 .cert-card{
-    background:#091225;
+    background:#072219;
     padding:25px;
     border-radius:25px;
     text-align:center;
@@ -292,13 +369,13 @@ video{
 }
 
 .cert-card h3{
-    color:#7cf6c8;
+    color:#3FD69A;
 }
 
 /* CONTACT */
 
 .contact-box{
-    background:#091225;
+    background:#072219;
     padding:35px;
     border-radius:25px;
     max-width:800px;
@@ -308,17 +385,17 @@ video{
 
 .contact-box p{
     margin:15px 0;
-    color:#d1d5db;
+    color:#D3E3DC;
     font-size:18px;
 }
 
 /* FOOTER */
 
 footer{
-    background:#071126;
+    background:#04180F;
     text-align:center;
     padding:25px;
-    color:#94a3b8;
+    color:#9DB8AD;
 }
 
 /* MOBILE */
@@ -358,7 +435,7 @@ footer{
 
 <div class="nav-text">
 <h2>Shameera Gurusheed Z</h2>
-<p>UI/UX Designer • Frontend Developer</p>
+<p>Co-Founder @ Citizen AI • Web Developer • Designer</p>
 </div>
 
 </div>
@@ -382,7 +459,7 @@ footer{
 <h1>Shameera <span>Gurusheed Z</span></h1>
 
 <h3>
-UI/UX Designer | Frontend Developer | AI Enthusiast
+Co-Founder @ Citizen AI | Web Developer | UI/UX & Graphic Designer | Video Editor
 </h3>
 
 <div class="info-box">
@@ -398,7 +475,7 @@ UI/UX Designer | Frontend Developer | AI Enthusiast
 </div>
 
 <div class="info-box">
-🎓 B.Tech Computer Science Engineering
+🎓 B.E. Computer Science and Engineering (2023 – 2027)
 </div>
 
 <div class="info-box">
@@ -406,8 +483,15 @@ UI/UX Designer | Frontend Developer | AI Enthusiast
 </div>
 
 <div class="info-box">
+🚀 Startup :
+<a href="https://citizenai.in" target="_blank">
+Citizen AI – citizenai.in
+</a>
+</div>
+
+<div class="info-box">
 💻 GitHub :
-<a href="https://github.com/shameera08/MY-UI-UX-DESIGN-PAGE.git" target="_blank">
+<a href="https://github.com/shameera08" target="_blank">
 Visit GitHub Profile
 </a>
 </div>
@@ -420,6 +504,10 @@ Visit LinkedIn Profile
 </div>
 
 <p class="about-text">
+
+Co-Founder of Citizen AI, a creative and technology studio that helps small businesses,
+women entrepreneurs and student founders across India grow online. I build websites,
+design brands and social media creatives, and edit videos for our clients.
 
 Creative and detail-oriented Computer Science Engineering student passionate about 
 UI/UX Design, Frontend Development, Artificial Intelligence and modern web technologies.
@@ -455,6 +543,11 @@ travel apps, AI-based systems and interactive digital products.
 <div class="skill">Figma</div>
 <div class="skill">AI Tools</div>
 <div class="skill">Prompt Engineering</div>
+<div class="skill">Graphic Design</div>
+<div class="skill">Branding & Logo Design</div>
+<div class="skill">Video Editing</div>
+<div class="skill">Canva</div>
+<div class="skill">Social Media Creatives</div>
 
 </div>
 
@@ -476,7 +569,7 @@ width:130px;
 height:130px;
 object-fit:cover;
 border-radius:25px;
-border:3px solid #7cf6c8;
+border:3px solid #3FD69A;
 padding:10px;
 background:white;
 ">
@@ -488,11 +581,11 @@ background:white;
 <h2>Chettinad College of Engineering and Technology</h2>
 
 <p>
-Bachelor of Technology in Computer Science and Engineering
+Bachelor of Engineering in Computer Science and Engineering (2023 – 2027)
 </p>
 
 <p>
-Currently Pursuing 4th Semester with CGPA : 8.15 (2025)
+Currently Pursuing 7th Semester with CGPA : 8.13
 </p>
 
 <p>
@@ -506,11 +599,40 @@ Artificial Intelligence and Web Technologies.
 
 </section>
 
-<!-- INTERNSHIP -->
+<!-- EXPERIENCE -->
 
 <section>
 
-<h1 class="section-title">Internship Experience</h1>
+<h1 class="section-title">Experience</h1>
+
+<div class="project-card">
+
+<div class="project-title">
+
+<span class="role-tag">Aug 2026 – Present</span>
+
+<h2>Co-Founder – Citizen AI</h2>
+
+<p>
+Creative & Technology Studio · We Create, You Grow.
+</p>
+
+</div>
+
+<ul class="exp-list">
+<li><strong>Websites :</strong> Design, build and deploy responsive business websites, including the Citizen AI studio website (citizenai.in).</li>
+<li><strong>Design :</strong> Logos, brand identity, social media creatives, posters and UI/UX mockups.</li>
+<li><strong>Video Editing :</strong> Instagram reels, promo videos, project demos, audio cleanup and HD exports.</li>
+<li><strong>Client Handling :</strong> Requirement gathering through to final delivery.</li>
+<li><strong>Clients :</strong> Learn to Success 365, JS Testing Academy, C2TA, Saravana Arisi Mandi.</li>
+</ul>
+
+<div style="text-align:center;">
+<a class="btn-link" href="https://citizenai.in" target="_blank">Visit Citizen AI</a>
+<a class="btn-link" href="https://learntosuccess365.in" target="_blank">Learn to Success 365</a>
+</div>
+
+</div>
 
 <div class="project-card">
 
@@ -724,8 +846,8 @@ Automation workshop participation certificate.
 <div class="contact-box">
 
 <p>
-I’m passionate about creating beautiful UI/UX experiences,
-modern frontend interfaces and creative digital products.
+I’m the Co-Founder of Citizen AI. I create websites, brand designs
+and videos that help businesses grow online.
 Let’s connect and build innovative projects together.
 </p>
 
@@ -738,6 +860,8 @@ Let’s connect and build innovative projects together.
 <p><strong>📱 Contact :</strong> +91 8072772884</p>
 
 <p><strong>📍 Location :</strong> Karur, Tamil Nadu, India</p>
+
+<p><strong>🚀 Startup :</strong> <a href="https://citizenai.in" target="_blank" style="color:#3FD69A;">Citizen AI – citizenai.in</a></p>
 
 </div>
 
