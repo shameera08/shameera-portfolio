@@ -255,6 +255,35 @@ body.light .rose{opacity:.85;}
 .vclose{position:absolute;top:20px;right:26px;font-size:34px;color:#fff;background:none;border:none;cursor:pointer;}
 @media(max-width:900px){.vgrid{grid-template-columns:repeat(2,1fr);}.vcard.land{grid-column:span 2;}}
 
+
+/* ===== CITIZEN AI STORY ===== */
+.story{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+.story::before{content:"";position:absolute;left:4%;right:4%;top:22px;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.35;}
+.ms{position:relative;padding-top:58px;}
+.ms-dot{position:absolute;top:0;left:24px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+    background:var(--accent);color:#fff;font-weight:700;font-family:'Playfair Display',serif;font-size:20px;box-shadow:0 0 0 6px rgba(194,86,111,.15);}
+.ms-card{padding:26px;height:100%;transition:.4s;}
+.ms-card:hover{transform:translateY(-6px);border-color:var(--accent);}
+.ms-when{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);}
+.ms-card h3{font-family:'Playfair Display',serif;font-size:22px;margin:6px 0 10px;}
+.ms-card p{color:var(--muted);line-height:1.7;font-size:15px;}
+
+/* ===== CERTIFICATES ===== */
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;}
+.cert2{overflow:hidden;display:flex;flex-direction:column;transition:.4s;}
+.cert2:hover{transform:translateY(-8px);border-color:var(--accent);}
+.cert2 img{width:100%;height:190px;object-fit:cover;cursor:zoom-in;}
+.cert-badge{height:190px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(194,86,111,.14),rgba(143,201,207,.25));}
+.cert-badge span{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;
+    font-family:'Playfair Display',serif;font-size:38px;box-shadow:0 0 0 10px rgba(255,255,255,.55);}
+.cert-body{padding:22px 24px 26px;display:flex;flex-direction:column;gap:6px;flex:1;}
+.issuer{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);}
+.cert-body h3{font-family:'Playfair Display',serif;font-size:20px;color:var(--text);}
+.cert-body p{color:var(--muted);font-size:14.5px;line-height:1.6;flex:1;}
+.cert-link{align-self:flex-start;margin-top:8px;font-size:14px;font-weight:600;padding:8px 16px;border-radius:30px;border:1px solid var(--accent);color:var(--accent);transition:.3s;}
+.cert-link:hover{background:var(--accent);color:#fff;}
+@media(max-width:900px){.story{grid-template-columns:1fr;}.story::before{display:none;}}
+
 /* ===== SCROLL PROGRESS ===== */
 .progress{
     position:fixed;top:0;left:0;height:3px;width:0;z-index:2000;
@@ -856,9 +885,11 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:14px;}
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#experience">Experience</a></li>
+        <li><a href="#citizenai">Citizen AI</a></li>
         <li><a href="#work">Live Work</a></li>
         <li><a href="#videos">Videos</a></li>
         <li><a href="#projects">Projects</a></li>
+        <li><a href="#certificates">Certificates</a></li>
         <li><a href="#contact">Contact</a></li>
     </ul>
 
@@ -1029,6 +1060,16 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:14px;}
         </div>
 
         <div class="glass t-item reveal">
+            <span class="t-date">Mar – Apr 2026</span>
+            <h3>Virtual Intern – IBM Cognos Analytics</h3>
+            <p class="sub">Adroit Technologies Innovative Solutions Pvt. Ltd.</p>
+            <ul>
+                <li>Analyzed datasets and built interactive reports and dashboards that turned raw data into business insights.</li>
+                <li><a href="https://drive.google.com/file/d/1FySxHe9HphwpGpc7zMUX-j0xaWpIfGYg/view?usp=drivesdk" target="_blank" style="color:var(--accent);font-weight:600;">View Certificate ↗</a></li>
+            </ul>
+        </div>
+
+        <div class="glass t-item reveal">
             <span class="t-date">Internship</span>
             <h3>IBM Naan Mudhalvan Internship</h3>
             <p class="sub">NodeJS & REST API Development</p>
@@ -1041,6 +1082,39 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:14px;}
 </section>
 
 <!-- LIVE WORK -->
+<section class="block" id="citizenai">
+    <div class="eyebrow reveal">Startup Journey</div>
+    <h2 class="title reveal">How <em>Citizen AI</em> started</h2>
+    <p class="vnote reveal">From a bootcamp idea to a creative & technology studio serving clients across India.</p>
+    <div class="story">
+        <div class="ms reveal">
+            <div class="ms-dot">1</div>
+            <div class="glass ms-card"><span class="ms-when">The Spark</span><h3>A startup bootcamp</h3><p>Attending the Startup Singam Bootcamp gave our team the insight that shaped the idea: help small businesses, women entrepreneurs and student founders grow online.</p></div>
+        </div>
+        <div class="ms reveal d1">
+            <div class="ms-dot">2</div>
+            <div class="glass ms-card"><span class="ms-when">Aug 2026</span><h3>Citizen AI is founded</h3><p>Started as a student startup, registered with Chettinad College's Entrepreneurship Development Cell. Tagline: We Create, You Grow.</p></div>
+        </div>
+        <div class="ms reveal d2">
+            <div class="ms-dot">3</div>
+            <div class="glass ms-card"><span class="ms-when">First Client</span><h3>Learn to Success 365</h3><p>Designed, built and delivered a CAD/CAE online training platform website.</p></div>
+        </div>
+        <div class="ms reveal">
+            <div class="ms-dot">4</div>
+            <div class="glass ms-card"><span class="ms-when">Oct 2026</span><h3>Growing client list</h3><p>JS Testing Academy, C2TA – Change2Test Automation and Saravana Arisi Mandi: AI promo videos, reels, posters and website promotion.</p></div>
+        </div>
+        <div class="ms reveal d1">
+            <div class="ms-dot">5</div>
+            <div class="glass ms-card"><span class="ms-when">Nov 2026</span><h3>citizenai.in goes live</h3><p>Our studio website launched on a custom domain, with a portfolio of client work.</p></div>
+        </div>
+        <div class="ms reveal d2">
+            <div class="ms-dot">6</div>
+            <div class="glass ms-card"><span class="ms-when">Dec 2026</span><h3>Pitch selected</h3><p>Citizen AI's pitch was selected at the Startup Singam Bootcamp. Now growing into an India-wide creative & technology studio.</p></div>
+        </div>
+    </div>
+    <div class="btns reveal" style="justify-content:center;margin-top:40px;"><a href="https://citizenai.in" target="_blank" class="btn primary">Visit citizenai.in ↗</a></div>
+</section>
+
 <div class="floral-divider reveal" aria-hidden="true"><svg viewBox="0 0 1200 170" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
 <defs><radialGradient id="lp" cx="50%" cy="90%" r="90%"><stop offset="0%" stop-color="#FFF8E8"/><stop offset="60%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#F6E3E8"/></radialGradient></defs>
 <path d="M60,95 C300,60 450,120 600,90 C750,60 900,120 1140,95" fill="none" stroke="#A9C7B3" stroke-width="2" stroke-dasharray="2 6"/>
@@ -1106,9 +1180,9 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:14px;}
 
 <!-- EDUCATION -->
 <section class="block" id="videos">
-    <div class="eyebrow reveal">My Editing</div>
-    <h2 class="title reveal">Videos I've <em>edited & created</em></h2>
-    <p class="vnote reveal">AI promo videos and Instagram reels made for Citizen AI clients. Hover to preview, click to watch with sound.</p>
+    <div class="eyebrow reveal">Client Video Work</div>
+    <h2 class="title reveal">Videos I've edited <em>for clients</em></h2>
+    <p class="vnote reveal">AI promo videos and Instagram reels delivered to Citizen AI clients C2TA and JS Testing Academy. Hover to preview, click to watch with sound.</p>
     <div class="vgrid">
         <div class="glass vcard land reveal" data-src="c2ta-promo.mp4">
             <div class="vwrap"><video muted loop playsinline preload="none" poster="c2ta-promo.jpg"><source src="c2ta-promo.mp4" type="video/mp4"></video><span class="play">▶</span></div>
@@ -1273,18 +1347,35 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:14px;}
 </svg></div>
 <section class="block" id="certificates">
     <div class="eyebrow reveal">Certificates</div>
-    <h2 class="title reveal">Certificates & <em>workshops</em></h2>
-
-    <div class="certs">
-        <div class="glass cert reveal">
-            <img src="internship-certificate.jpg" alt="">
-            <h3>IBM Internship Certificate</h3>
-            <p>NodeJS and REST API Internship Completion Certificate.</p>
+    <h2 class="title reveal">Certificates & <em>learning</em></h2>
+    <div class="cert-grid">
+        <div class="glass cert2 reveal">
+            <img src="internship-certificate.jpg" alt="Node.js & REST API Development certificate" onerror="this.outerHTML='&lt;div class=&quot;cert-badge&quot;&gt;&lt;span&gt;I&lt;/span&gt;&lt;/div&gt;'">
+            <div class="cert-body"><span class="issuer">IBM</span><h3>Node.js & REST API Development</h3><p>Internship completion · IBM Naan Mudhalvan Program, Adroit Technologies</p></div>
         </div>
-        <div class="glass cert reveal d1">
-            <img src="n8n-certificate.jpg" alt="">
-            <h3>N8N Automation Workshop</h3>
-            <p>Automation workshop participation certificate.</p>
+        <div class="glass cert2 reveal d1">
+            <div class="cert-badge"><span>I</span></div>
+            <div class="cert-body"><span class="issuer">IBM · Adroit Technologies</span><h3>IBM Cognos Analytics – Virtual Internship</h3><p>Mar – Apr 2026 · Built interactive reports and dashboards from raw data</p><a class="cert-link" href="https://drive.google.com/file/d/1FySxHe9HphwpGpc7zMUX-j0xaWpIfGYg/view?usp=drivesdk" target="_blank">View Certificate ↗</a></div>
+        </div>
+        <div class="glass cert2 reveal d2">
+            <div class="cert-badge"><span>M</span></div>
+            <div class="cert-body"><span class="issuer">Microsoft Learn</span><h3>Microsoft Azure</h3><p>Cloud fundamentals course</p></div>
+        </div>
+        <div class="glass cert2 reveal">
+            <div class="cert-badge"><span>M</span></div>
+            <div class="cert-body"><span class="issuer">MongoDB</span><h3>CRUD Operations + 9 Skill Badges</h3><p>Vector Search, RAG, AI Agents, Schema Design Patterns</p></div>
+        </div>
+        <div class="glass cert2 reveal d1">
+            <div class="cert-badge"><span>A</span></div>
+            <div class="cert-body"><span class="issuer">Anthropic</span><h3>Claude Courses (5)</h3><p>Claude 101 · Claude Platform 101 · Claude Code 101 · Claude Code in Action · Claude Cowork</p></div>
+        </div>
+        <div class="glass cert2 reveal d2">
+            <div class="cert-badge"><span>S</span></div>
+            <div class="cert-body"><span class="issuer">Startup Singam</span><h3>Startup Bootcamp</h3><p>Pitched Citizen AI; idea validation and go-to-market strategy</p></div>
+        </div>
+        <div class="glass cert2 reveal">
+            <img src="n8n-certificate.jpg" alt="Automation Workshop certificate" onerror="this.outerHTML='&lt;div class=&quot;cert-badge&quot;&gt;&lt;span&gt;N&lt;/span&gt;&lt;/div&gt;'">
+            <div class="cert-body"><span class="issuer">n8n</span><h3>Automation Workshop</h3><p>Built workflow automations connecting APIs, triggers and AI nodes</p></div>
         </div>
     </div>
 </section>
@@ -1388,7 +1479,7 @@ document.querySelectorAll('.work-card').forEach(card=>{
 
 /* LIGHTBOX */
 const lb=document.getElementById('lightbox'),lbImg=lb.querySelector('img');
-document.querySelectorAll('.shot img,.cert img').forEach(img=>{
+document.querySelectorAll('.shot img,.cert img,.cert2 img').forEach(img=>{
     img.onclick=()=>{lbImg.src=img.src;lb.classList.add('open');};
 });
 lb.onclick=()=>lb.classList.remove('open');
