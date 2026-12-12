@@ -16,8 +16,8 @@
     --accent:#C2456A;
     --accent2:#9C2F52;
     --gold:#E08AA4;
-    --text:#3A1A26;
-    --muted:#5E5560;
+    --text:#2A1019;
+    --muted:#43313B;
 }
 
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -597,6 +597,20 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:14px;}
     .school{grid-template-columns:1fr;}
     .shot img{height:420px;}
 }
+
+/* ===== READABILITY ===== */
+header.hero, section.block, footer, .marquee{position:relative;z-index:2;}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+.hero .lead,.honours li,.about-text,.t-item li,.work-card p,.code-card p,.ms-card p,.cert-body p,.vnote,.project-head p,.edu p{font-weight:500;}
+.statement,.title,.hero .lead,.honours li,.typing{text-shadow:0 1px 2px rgba(255,255,255,.7);}
+.honours li{color:var(--text);}
+.rose-bed{height:110px !important;bottom:-60px !important;opacity:.75 !important;}
+.rose-bed .bed-rose{width:150px !important;}
+.rose-bed .bed-rose:nth-child(even){width:120px !important;}
+.rose-bed .bed-tulip{width:52px !important;margin-top:-30px !important;}
+body.light .statement,body.light .title,body.light .hero .lead,body.light .honours li,body.light .typing{text-shadow:none;}
+
+.butterfly{z-index:1 !important;}
 </style>
 </head>
 
