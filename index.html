@@ -3,917 +3,879 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-
 <title>Shameera Gurusheed Z | Co-Founder @ Citizen AI</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<meta name="description" content="Shameera Gurusheed Z – Co-Founder of Citizen AI. Web Developer, UI/UX & Graphic Designer, Video Editor and Content Creator.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Outfit',sans-serif;
-    scroll-behavior:smooth;
+:root{
+    --bg:#03120D;
+    --bg2:#062019;
+    --card:rgba(10,46,35,0.55);
+    --line:rgba(63,214,154,0.18);
+    --accent:#3FD69A;
+    --accent2:#9BF5CF;
+    --gold:#E8C77A;
+    --text:#ECF6F1;
+    --muted:#A5C2B6;
 }
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
 
 body{
-    background:#03120D;
-    background-image:
-        radial-gradient(ellipse 120% 60% at 10% 0%, rgba(20,110,80,0.35), transparent 60%),
-        radial-gradient(ellipse 90% 50% at 100% 40%, rgba(15,90,65,0.25), transparent 60%);
-    background-attachment:fixed;
-    color:white;
-    transition:0.4s;
+    font-family:'Outfit',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    overflow-x:hidden;
+    transition:background .4s,color .4s;
 }
 
-/* LIGHT MODE */
+h1,h2,h3.serif{font-family:'Playfair Display',serif;}
+a{color:inherit;text-decoration:none;}
+img{display:block;max-width:100%;}
 
+/* ===== LIGHT MODE ===== */
 body.light{
-    background:#eef6f2;
-    background-image:none;
-    color:#111827;
+    --bg:#F1F8F4;
+    --bg2:#E3F1EA;
+    --card:rgba(255,255,255,0.75);
+    --line:rgba(16,120,80,0.18);
+    --accent:#0E8A5C;
+    --accent2:#0B6E49;
+    --text:#0D2219;
+    --muted:#43625A;
 }
 
-body.light nav,
-body.light .hero-card,
-body.light .project-card,
-body.light .cert-card,
-body.light .contact-box,
-body.light .gallery-item,
-body.light .info-box{
-    background:white;
-    color:black;
+/* ===== ANIMATED SILK BACKGROUND ===== */
+.silk{
+    position:fixed;inset:0;z-index:-2;overflow:hidden;
+    background:var(--bg);
+}
+.silk span{
+    position:absolute;border-radius:50%;filter:blur(80px);opacity:.55;
+    animation:drift 18s ease-in-out infinite alternate;
+}
+.silk span:nth-child(1){width:55vw;height:55vw;left:-15vw;top:-20vw;background:#0E5E43;}
+.silk span:nth-child(2){width:45vw;height:45vw;right:-10vw;top:20vh;background:#127A55;animation-duration:22s;opacity:.35;}
+.silk span:nth-child(3){width:50vw;height:50vw;left:20vw;bottom:-25vw;background:#0B4A35;animation-duration:26s;}
+body.light .silk span{opacity:.22;}
+
+@keyframes drift{
+    0%{transform:translate(0,0) scale(1);}
+    50%{transform:translate(6vw,4vh) scale(1.08);}
+    100%{transform:translate(-4vw,8vh) scale(.95);}
 }
 
-body.light .project-title p,
-body.light .about-text,
-body.light .contact-box p,
-body.light .info-box{
-    color:#374151;
+.grain{
+    position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;
+    background-image:radial-gradient(#fff 1px,transparent 1px);
+    background-size:3px 3px;
 }
 
-/* NAVBAR */
+/* ===== SCROLL PROGRESS ===== */
+.progress{
+    position:fixed;top:0;left:0;height:3px;width:0;z-index:2000;
+    background:linear-gradient(90deg,var(--accent),var(--gold));
+}
 
+/* ===== NAVBAR ===== */
 nav{
-    width:100%;
-    background:#04180F;
-    padding:15px 7%;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    position:sticky;
-    top:0;
-    z-index:1000;
+    position:fixed;top:16px;left:50%;transform:translateX(-50%);
+    width:min(1150px,92%);
+    display:flex;justify-content:space-between;align-items:center;
+    padding:12px 22px;border-radius:60px;
+    background:rgba(4,24,15,0.55);
+    border:1px solid var(--line);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    z-index:1000;transition:.3s;
 }
+body.light nav{background:rgba(255,255,255,0.7);}
 
-.nav-left{
-    display:flex;
-    align-items:center;
-    gap:15px;
+.brand{display:flex;align-items:center;gap:12px;font-weight:600;}
+.brand img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--accent);}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:12px;}
+
+.nav-links{display:flex;gap:26px;list-style:none;}
+.nav-links a{font-size:15px;color:var(--muted);position:relative;transition:.3s;}
+.nav-links a::after{
+    content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;
+    background:var(--accent);transition:.3s;
 }
+.nav-links a:hover{color:var(--text);}
+.nav-links a:hover::after{width:100%;}
 
-.nav-left img{
-    width:60px;
-    height:60px;
-    border-radius:15px;
-    object-fit:cover;
+.nav-actions{display:flex;gap:10px;align-items:center;}
+.icon-btn{
+    width:42px;height:42px;border-radius:50%;border:1px solid var(--line);
+    background:var(--card);color:var(--text);font-size:18px;cursor:pointer;transition:.3s;
 }
+.icon-btn:hover{border-color:var(--accent);transform:rotate(20deg);}
+.menu-btn{display:none;}
 
-.nav-text h2{
-    font-size:24px;
-}
-
-.nav-text p{
-    color:#9DB8AD;
-    font-size:14px;
-}
-
-.nav-right{
-    display:flex;
-    gap:15px;
-    align-items:center;
-}
-
-.toggle-btn{
-    background:#0C2E23;
-    border:none;
-    color:white;
-    font-size:20px;
-    width:45px;
-    height:45px;
-    border-radius:50%;
-    cursor:pointer;
-}
-
-.menu{
-    font-size:35px;
-}
-
-/* HERO */
-
+/* ===== HERO ===== */
 .hero{
-    padding:40px 7%;
+    min-height:100vh;
+    display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:50px;
+    width:min(1150px,92%);margin:auto;padding:130px 0 60px;
 }
 
-.hero-card{
-    background:
-        linear-gradient(160deg, rgba(3,18,13,0.55) 0%, rgba(3,18,13,0.85) 70%),
-        linear-gradient(115deg, #04170F 0%, #0B4A35 22%, #03140E 38%, #127A55 52%, #052A1D 66%, #0E5E43 82%, #03120D 100%);
-    border:1px solid rgba(63,214,154,0.25);
-    box-shadow:0 25px 60px rgba(0,0,0,0.45);
-    border-radius:30px;
-    padding:40px;
+.badge{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:8px 18px;border-radius:40px;
+    border:1px solid var(--line);background:var(--card);
+    font-size:14px;color:var(--accent2);margin-bottom:24px;
+}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 var(--accent);animation:pulse 2s infinite;}
+@keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(63,214,154,.7);}
+    70%{box-shadow:0 0 0 12px rgba(63,214,154,0);}
+    100%{box-shadow:0 0 0 0 rgba(63,214,154,0);}
 }
 
-.hero-card h1{
-    font-size:55px;
-    margin-bottom:15px;
+.hero h1{font-size:clamp(42px,6vw,76px);line-height:1.05;margin-bottom:18px;}
+.hero h1 em{
+    font-style:italic;
+    background:linear-gradient(90deg,var(--accent),var(--gold),var(--accent));
+    background-size:200% auto;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:shine 5s linear infinite;
+}
+@keyframes shine{to{background-position:200% center;}}
+
+.typing{font-size:clamp(20px,2.4vw,28px);color:var(--muted);min-height:40px;margin-bottom:26px;}
+.typing b{color:var(--accent);font-weight:600;}
+.cursor{display:inline-block;width:2px;height:1em;background:var(--accent);margin-left:3px;vertical-align:-3px;animation:blink 1s step-end infinite;}
+@keyframes blink{50%{opacity:0;}}
+
+.hero p.lead{color:var(--muted);font-size:18px;line-height:1.8;max-width:560px;margin-bottom:34px;}
+
+.btns{display:flex;flex-wrap:wrap;gap:14px;}
+.btn{
+    padding:14px 30px;border-radius:40px;font-weight:600;font-size:16px;
+    transition:.3s;display:inline-flex;align-items:center;gap:8px;
+}
+.btn.primary{background:var(--accent);color:#03120D;box-shadow:0 10px 30px rgba(63,214,154,.3);}
+.btn.primary:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(63,214,154,.45);}
+.btn.ghost{border:1px solid var(--line);background:var(--card);}
+.btn.ghost:hover{border-color:var(--accent);transform:translateY(-3px);}
+
+/* profile photo */
+.photo-wrap{position:relative;width:min(400px,80vw);aspect-ratio:1;margin:auto;}
+.ring{
+    position:absolute;inset:-14px;border-radius:50%;
+    background:conic-gradient(from 0deg,var(--accent),transparent 30%,var(--gold),transparent 65%,var(--accent));
+    animation:spin 8s linear infinite;
+}
+.ring::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--bg);}
+@keyframes spin{to{transform:rotate(360deg);}}
+.photo{
+    position:absolute;inset:0;border-radius:50%;overflow:hidden;
+    border:6px solid var(--bg2);
+    animation:float 6s ease-in-out infinite;
+}
+.photo img{width:100%;height:100%;object-fit:cover;}
+@keyframes float{50%{transform:translateY(-12px);}}
+
+.chip{
+    position:absolute;padding:10px 16px;border-radius:16px;font-size:14px;font-weight:500;
+    background:var(--card);border:1px solid var(--line);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    animation:float 5s ease-in-out infinite;white-space:nowrap;
+}
+.chip.c1{top:6%;left:-12%;}
+.chip.c2{bottom:14%;left:-16%;animation-delay:1.2s;}
+.chip.c3{top:44%;right:-14%;animation-delay:.6s;}
+
+/* ===== MARQUEE ===== */
+.marquee{
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    background:var(--card);overflow:hidden;padding:18px 0;
+}
+.track{display:flex;gap:50px;width:max-content;animation:scroll 30s linear infinite;}
+.track span{font-size:20px;color:var(--muted);white-space:nowrap;}
+.track span::before{content:"✦";color:var(--accent);margin-right:50px;}
+@keyframes scroll{to{transform:translateX(-50%);}}
+
+/* ===== SECTIONS ===== */
+section.block{width:min(1150px,92%);margin:auto;padding:110px 0 30px;}
+.eyebrow{color:var(--accent);letter-spacing:3px;font-size:13px;text-transform:uppercase;margin-bottom:12px;}
+.title{font-size:clamp(34px,4.5vw,52px);margin-bottom:50px;}
+.title em{font-style:italic;color:var(--accent);}
+
+.glass{
+    background:var(--card);border:1px solid var(--line);border-radius:28px;
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
 }
 
-.hero-card h1 span{
-    color:#3FD69A;
+/* about + info */
+.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;}
+.about-text{padding:36px;line-height:1.95;color:var(--muted);font-size:17px;}
+.about-text p+p{margin-top:16px;}
+.info-list{padding:16px;display:flex;flex-direction:column;gap:10px;}
+.info{
+    display:flex;gap:14px;align-items:center;padding:14px 18px;border-radius:18px;
+    background:rgba(63,214,154,0.06);transition:.3s;font-size:15.5px;
 }
+.info:hover{background:rgba(63,214,154,0.14);transform:translateX(6px);}
+.info .ic{font-size:20px;}
+.info a{color:var(--accent);}
 
-.hero-card h3{
-    color:#3FD69A;
-    margin-bottom:35px;
-    line-height:1.7;
-    font-size:28px;
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:30px;}
+.stat{padding:26px;text-align:center;}
+.stat h3{font-family:'Playfair Display',serif;font-size:44px;color:var(--accent);}
+.stat p{color:var(--muted);font-size:14px;}
+
+/* skills */
+.skill-groups{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.skill-group{padding:30px;}
+.skill-group h3{font-size:20px;margin-bottom:18px;display:flex;gap:10px;align-items:center;}
+.tags{display:flex;flex-wrap:wrap;gap:10px;}
+.tag{
+    padding:9px 16px;border-radius:30px;font-size:14px;
+    border:1px solid var(--line);background:rgba(63,214,154,0.06);transition:.3s;cursor:default;
 }
+.tag:hover{background:var(--accent);color:#03120D;transform:translateY(-3px);}
 
-.info-box{
-    background:#0C2E23;
-    padding:18px 25px;
-    border-radius:18px;
-    margin-bottom:18px;
-    color:#D3E3DC;
-    font-size:18px;
+/* timeline */
+.timeline{position:relative;padding-left:40px;}
+.timeline::before{
+    content:"";position:absolute;left:12px;top:8px;bottom:8px;width:2px;
+    background:linear-gradient(var(--accent),transparent);
 }
-
-.info-box a{
-    color:#3FD69A;
-    text-decoration:none;
+.t-item{position:relative;padding:32px;margin-bottom:28px;}
+.t-item::before{
+    content:"";position:absolute;left:-36px;top:38px;width:18px;height:18px;border-radius:50%;
+    background:var(--bg);border:3px solid var(--accent);box-shadow:0 0 18px var(--accent);
 }
+.t-date{display:inline-block;font-size:13px;padding:5px 14px;border-radius:20px;border:1px solid var(--accent);color:var(--accent);margin-bottom:12px;}
+.t-item h3{font-family:'Playfair Display',serif;font-size:28px;margin-bottom:6px;}
+.t-item .sub{color:var(--muted);margin-bottom:18px;}
+.t-item ul{list-style:none;display:grid;gap:10px;}
+.t-item li{padding-left:26px;position:relative;color:var(--muted);line-height:1.7;}
+.t-item li::before{content:"→";position:absolute;left:0;color:var(--accent);}
+.t-item li strong{color:var(--text);}
 
-.about-text{
-    margin-top:35px;
-    line-height:2;
-    color:#D3E3DC;
-    font-size:18px;
+/* live work */
+.work-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;}
+.work-card{
+    position:relative;padding:30px;overflow:hidden;transition:.4s;display:flex;flex-direction:column;
 }
-
-/* SECTION */
-
-section{
-    padding:90px 7%;
+.work-card::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(63,214,154,.16),transparent 45%);
+    opacity:0;transition:.3s;
 }
-
-.section-title{
-    text-align:center;
-    font-size:45px;
-    color:#3FD69A;
-    margin-bottom:60px;
+.work-card:hover::before{opacity:1;}
+.work-card:hover{transform:translateY(-8px);border-color:var(--accent);}
+.live{
+    display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:1px;
+    color:var(--accent);margin-bottom:16px;text-transform:uppercase;
 }
+.work-card .type{font-size:13px;color:var(--gold);margin-bottom:6px;}
+.work-card h3{font-family:'Playfair Display',serif;font-size:24px;margin-bottom:10px;}
+.work-card p{color:var(--muted);line-height:1.7;margin-bottom:22px;flex:1;}
+.work-card .go{color:var(--accent);font-weight:600;display:inline-flex;gap:8px;align-items:center;}
+.work-card .go span{transition:.3s;}
+.work-card:hover .go span{transform:translateX(6px);}
 
-/* SKILLS */
+/* education */
+.edu{display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center;padding:36px;}
+.edu img{width:120px;height:120px;object-fit:contain;border-radius:24px;background:#fff;padding:12px;}
+.edu h3{font-family:'Playfair Display',serif;font-size:26px;margin-bottom:8px;}
+.edu p{color:var(--muted);line-height:1.8;}
+.school{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.school .glass{padding:22px 26px;}
+.school h4{font-size:17px;margin-bottom:4px;}
+.school p{color:var(--muted);font-size:15px;}
+.school b{color:var(--accent);}
 
-.skills{
-    display:flex;
-    flex-wrap:wrap;
-    justify-content:center;
-    gap:18px;
+/* projects */
+.project{padding:36px;margin-bottom:40px;}
+.project-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:30px;}
+.project-head h3{font-family:'Playfair Display',serif;font-size:32px;}
+.project-head p{color:var(--muted);max-width:620px;line-height:1.8;margin-top:8px;}
+.num{font-family:'Playfair Display',serif;font-size:70px;color:transparent;-webkit-text-stroke:1px var(--accent);opacity:.5;line-height:1;}
+
+.gallery{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;}
+.gallery::-webkit-scrollbar{height:6px;}
+.gallery::-webkit-scrollbar-thumb{background:var(--accent);border-radius:10px;}
+.shot{
+    flex:0 0 260px;scroll-snap-align:start;border-radius:22px;overflow:hidden;
+    border:1px solid var(--line);background:var(--bg2);transition:.4s;cursor:zoom-in;
 }
+.shot:hover{transform:translateY(-8px) rotate(-1deg);border-color:var(--accent);}
+.shot img{width:100%;height:500px;object-fit:cover;transition:.5s;}
+.shot:hover img{transform:scale(1.05);}
+.shot h4{padding:16px;text-align:center;font-weight:500;}
 
-.skill{
-    background:#0C2E23;
-    padding:15px 25px;
-    border-radius:40px;
-    border:1px solid #3FD69A;
-    transition:0.3s;
+.video-box{margin-top:34px;text-align:center;}
+.video-box h4{font-family:'Playfair Display',serif;font-size:24px;color:var(--accent);margin-bottom:18px;}
+video{width:100%;max-width:950px;border-radius:24px;border:1px solid var(--accent);}
+
+/* code projects */
+.code-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;margin-bottom:50px;}
+.code-card{padding:30px;display:flex;flex-direction:column;transition:.4s;}
+.code-card:hover{transform:translateY(-8px);border-color:var(--accent);}
+.code-card .status{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.code-card h3{font-family:'Playfair Display',serif;font-size:23px;margin-bottom:10px;}
+.code-card p{color:var(--muted);line-height:1.7;margin-bottom:16px;}
+.code-card .stack{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;flex:1;align-content:flex-start;}
+.code-card .stack span{font-size:12.5px;padding:5px 12px;border-radius:20px;border:1px solid var(--line);color:var(--accent2);}
+.links{display:flex;gap:10px;flex-wrap:wrap;}
+.links a{font-size:14px;font-weight:600;padding:9px 18px;border-radius:30px;border:1px solid var(--accent);color:var(--accent);transition:.3s;}
+.links a:hover{background:var(--accent);color:#03120D;}
+.sub-title{font-family:'Playfair Display',serif;font-size:26px;margin:0 0 24px;color:var(--text);}
+
+/* certificates */
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;}
+.cert{padding:22px;text-align:center;transition:.4s;}
+.cert:hover{transform:translateY(-8px);border-color:var(--accent);}
+.cert img{width:100%;height:230px;object-fit:cover;border-radius:18px;margin-bottom:18px;cursor:zoom-in;}
+.cert h3{font-family:'Playfair Display',serif;color:var(--accent);margin-bottom:6px;}
+.cert p{color:var(--muted);}
+
+/* contact */
+.contact{padding:60px 40px;text-align:center;position:relative;overflow:hidden;}
+.contact h2{font-size:clamp(32px,4.5vw,54px);margin-bottom:16px;}
+.contact h2 em{font-style:italic;color:var(--accent);}
+.contact > p{color:var(--muted);max-width:640px;margin:0 auto 34px;line-height:1.8;font-size:17px;}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:34px;text-align:left;}
+.contact-grid .info{background:rgba(63,214,154,0.08);}
+
+footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:14px;}
+
+/* lightbox */
+.lightbox{
+    position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:3000;
+    display:none;align-items:center;justify-content:center;padding:30px;cursor:zoom-out;
 }
+.lightbox.open{display:flex;animation:fade .3s;}
+.lightbox img{max-height:90vh;border-radius:16px;}
+@keyframes fade{from{opacity:0;}}
 
-.skill:hover{
-    background:#3FD69A;
-    color:black;
+/* reveal */
+.reveal{opacity:0;transform:translateY(50px);transition:opacity .9s ease,transform .9s ease;}
+.reveal.show{opacity:1;transform:none;}
+.reveal.d1{transition-delay:.12s;}
+.reveal.d2{transition-delay:.24s;}
+.reveal.d3{transition-delay:.36s;}
+
+/* back to top */
+.top-btn{
+    position:fixed;right:24px;bottom:24px;width:50px;height:50px;border-radius:50%;
+    background:var(--accent);color:#03120D;font-size:22px;border:none;cursor:pointer;
+    opacity:0;pointer-events:none;transition:.3s;z-index:1500;
 }
+.top-btn.show{opacity:1;pointer-events:auto;}
 
-/* EXPERIENCE */
-
-.role-tag{
-    display:inline-block;
-    background:#0C2E23;
-    color:#3FD69A;
-    border:1px solid #3FD69A;
-    padding:6px 18px;
-    border-radius:40px;
-    font-size:15px;
-    margin-bottom:20px;
+/* ===== MOBILE ===== */
+@media(max-width:900px){
+    .nav-links{
+        position:absolute;top:70px;left:0;right:0;flex-direction:column;gap:0;
+        background:var(--bg2);border:0 solid var(--line);border-radius:24px;
+        overflow:hidden;max-height:0;transition:.4s;
+    }
+    .nav-links.open{max-height:400px;border-width:1px;}
+    .nav-links a{display:block;padding:16px 24px;}
+    .menu-btn{display:block;}
+    .brand small{display:none;}
+    .hero{grid-template-columns:1fr;text-align:center;padding-top:120px;}
+    .hero p.lead{margin-left:auto;margin-right:auto;}
+    .btns{justify-content:center;}
+    .photo-wrap{order:-1;width:min(300px,70vw);}
+    .chip{display:none;}
+    .about-grid,.skill-groups{grid-template-columns:1fr;}
+    .stats{grid-template-columns:repeat(2,1fr);}
+    .edu{grid-template-columns:1fr;text-align:center;}
+    .edu img{margin:auto;}
+    .school{grid-template-columns:1fr;}
+    .shot img{height:420px;}
 }
-
-.exp-list{
-    list-style:none;
-    max-width:850px;
-    margin:0 auto 30px;
-    text-align:left;
-}
-
-.exp-list li{
-    background:#0C2E23;
-    padding:16px 22px;
-    border-radius:16px;
-    margin-bottom:14px;
-    color:#D3E3DC;
-    font-size:17px;
-    line-height:1.7;
-}
-
-.exp-list li strong{
-    color:#3FD69A;
-}
-
-.btn-link{
-    display:inline-block;
-    background:#3FD69A;
-    color:#03120D;
-    padding:12px 28px;
-    border-radius:40px;
-    text-decoration:none;
-    font-weight:600;
-    margin:6px;
-}
-
-body.light .exp-list li,
-body.light .role-tag{
-    background:#eef2f7;
-    color:#374151;
-}
-
-/* HEADINGS FONT */
-
-.hero-card h1,
-.section-title,
-.project-title h2,
-.nav-text h2,
-.video-box h3{
-    font-family:'Playfair Display',serif;
-    letter-spacing:0.5px;
-}
-
-.project-card,
-.cert-card,
-.contact-box{
-    border:1px solid rgba(63,214,154,0.15);
-}
-
-/* PROJECT CARD */
-
-.project-card{
-    background:#072219;
-    padding:35px;
-    border-radius:30px;
-    margin-bottom:60px;
-}
-
-.project-title{
-    text-align:center;
-    margin-bottom:40px;
-}
-
-.project-title h2{
-    color:#3FD69A;
-    font-size:35px;
-    margin-bottom:15px;
-}
-
-.project-title p{
-    color:#D3E3DC;
-    line-height:1.9;
-    font-size:18px;
-}
-
-/* GALLERY */
-
-.gallery{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:25px;
-}
-
-.gallery-item{
-    background:#0C2E23;
-    border-radius:20px;
-    overflow:hidden;
-    transition:0.4s;
-    border:2px solid transparent;
-}
-
-.gallery-item:hover{
-    transform:translateY(-10px);
-    border-color:#3FD69A;
-}
-
-.gallery-item img{
-    width:100%;
-    height:550px;
-    object-fit:cover;
-}
-
-.gallery-item h3{
-    text-align:center;
-    padding:18px;
-}
-
-/* VIDEO */
-
-.video-box{
-    margin-top:45px;
-    text-align:center;
-}
-
-.video-box h3{
-    color:#3FD69A;
-    margin-bottom:20px;
-    font-size:30px;
-}
-
-video{
-    width:100%;
-    max-width:950px;
-    border-radius:25px;
-    border:3px solid #3FD69A;
-}
-
-/* CERTIFICATES */
-
-.certificates{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
-    gap:30px;
-}
-
-.cert-card{
-    background:#072219;
-    padding:25px;
-    border-radius:25px;
-    text-align:center;
-}
-
-.cert-card img{
-    width:100%;
-    height:240px;
-    object-fit:cover;
-    border-radius:18px;
-    margin-bottom:20px;
-}
-
-.cert-card h3{
-    color:#3FD69A;
-}
-
-/* CONTACT */
-
-.contact-box{
-    background:#072219;
-    padding:35px;
-    border-radius:25px;
-    max-width:800px;
-    margin:auto;
-    text-align:center;
-}
-
-.contact-box p{
-    margin:15px 0;
-    color:#D3E3DC;
-    font-size:18px;
-}
-
-/* FOOTER */
-
-footer{
-    background:#04180F;
-    text-align:center;
-    padding:25px;
-    color:#9DB8AD;
-}
-
-/* MOBILE */
-
-@media(max-width:768px){
-
-.hero-card h1{
-    font-size:38px;
-}
-
-.hero-card h3{
-    font-size:22px;
-}
-
-.gallery-item img{
-    height:430px;
-}
-
-.section-title{
-    font-size:35px;
-}
-
-}
-
 </style>
 </head>
 
 <body>
 
+<div class="silk"><span></span><span></span><span></span></div>
+<div class="grain"></div>
+<div class="progress" id="progress"></div>
+
 <!-- NAVBAR -->
-
 <nav>
+    <a href="#home" class="brand">
+        <img src="photo.jpg" alt="Shameera">
+        <div>Shameera<small>Co-Founder @ Citizen AI</small></div>
+    </a>
 
-<div class="nav-left">
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#work">Live Work</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
 
-<img src="photo.jpg" alt="">
-
-<div class="nav-text">
-<h2>Shameera Gurusheed Z</h2>
-<p>Co-Founder @ Citizen AI • Web Developer • Designer</p>
-</div>
-
-</div>
-
-<div class="nav-right">
-
-<button class="toggle-btn" onclick="toggleMode()">🌙</button>
-
-<div class="menu">☰</div>
-
-</div>
-
+    <div class="nav-actions">
+        <button class="icon-btn" id="themeBtn" title="Toggle theme">🌙</button>
+        <button class="icon-btn menu-btn" id="menuBtn">☰</button>
+    </div>
 </nav>
 
 <!-- HERO -->
+<header class="hero" id="home">
 
-<section class="hero">
+    <div>
+        <div class="badge reveal"><span class="dot"></span> Co-Founder @ Citizen AI</div>
 
-<div class="hero-card">
+        <h1 class="reveal d1">Shameera<br><em>Gurusheed Z</em></h1>
 
-<h1>Shameera <span>Gurusheed Z</span></h1>
+        <div class="typing reveal d2">I am a <b id="typed"></b><span class="cursor"></span></div>
 
-<h3>
-Co-Founder @ Citizen AI | Web Developer | UI/UX & Graphic Designer | Video Editor
-</h3>
+        <p class="lead reveal d2">
+            Co-Founder of Citizen AI, a creative and technology studio that helps small businesses,
+            women entrepreneurs and student founders across India grow online.
+        </p>
 
-<div class="info-box">
-📧 shameerazafer@gmail.com
+        <div class="btns reveal d3">
+            <a href="#work" class="btn primary">View My Work →</a>
+            <a href="https://citizenai.in" target="_blank" class="btn ghost">Visit Citizen AI</a>
+        </div>
+    </div>
+
+    <div class="photo-wrap reveal d2">
+        <div class="ring"></div>
+        <div class="photo"><img src="photo.jpg" alt="Shameera Gurusheed Z"></div>
+        <div class="chip c1">🎨 UI/UX Designer</div>
+        <div class="chip c2">🎬 Video Editor</div>
+        <div class="chip c3">💻 Web Developer</div>
+    </div>
+
+</header>
+
+<!-- MARQUEE -->
+<div class="marquee">
+    <div class="track">
+        <span>Web Development</span><span>UI/UX Design</span><span>Graphic Design</span><span>Video Editing</span><span>Content Creation</span><span>AI Animation</span><span>Branding</span><span>Social Media Creatives</span>
+        <span>Web Development</span><span>UI/UX Design</span><span>Graphic Design</span><span>Video Editing</span><span>Content Creation</span><span>AI Animation</span><span>Branding</span><span>Social Media Creatives</span>
+    </div>
 </div>
 
-<div class="info-box">
-📱 +91 8072772884
-</div>
+<!-- ABOUT -->
+<section class="block" id="about">
+    <div class="eyebrow reveal">About Me</div>
+    <h2 class="title reveal">Designing ideas into <em>digital experiences</em></h2>
 
-<div class="info-box">
-📍 Karur, Tamil Nadu, India 639114
-</div>
+    <div class="about-grid">
+        <div class="glass about-text reveal">
+            <p>
+                Co-Founder of Citizen AI, a creative and technology studio that helps small businesses,
+                women entrepreneurs and student founders across India grow online. I build websites,
+                design brands and social media creatives, create content and edit videos for our clients.
+            </p>
+            <p>
+                Creative and detail-oriented Computer Science Engineering student passionate about
+                UI/UX Design, Frontend Development, Artificial Intelligence and modern web technologies.
+            </p>
+            <p>
+                Focused on building responsive and visually attractive digital experiences using modern UI trends,
+                clean layouts and interactive user interfaces. Skilled in HTML, CSS, JavaScript, Figma and frontend development.
+            </p>
+            <p>
+                Passionate about creating beautiful mobile application UI designs, responsive websites,
+                travel apps, AI-based systems and interactive digital products.
+            </p>
+        </div>
 
-<div class="info-box">
-🎓 B.E. Computer Science and Engineering (2023 – 2027)
-</div>
+        <div class="glass info-list reveal d1">
+            <div class="info"><span class="ic">📧</span> shameerazafer@gmail.com</div>
+            <div class="info"><span class="ic">📱</span> +91 8072772884</div>
+            <div class="info"><span class="ic">📍</span> Karur, Tamil Nadu, India 639114</div>
+            <div class="info"><span class="ic">🎓</span> B.E. Computer Science and Engineering (2023 – 2027)</div>
+            <div class="info"><span class="ic">🌍</span> Tamil, English, Arabic (Reading Only)</div>
+            <div class="info"><span class="ic">🚀</span> <a href="https://citizenai.in" target="_blank">Citizen AI – citizenai.in</a></div>
+            <div class="info"><span class="ic">💻</span> <a href="https://github.com/shameera08" target="_blank">GitHub Profile</a></div>
+            <div class="info"><span class="ic">🔗</span> <a href="https://www.linkedin.com/in/shameera-zafer-58a629291" target="_blank">LinkedIn Profile</a></div>
+        </div>
+    </div>
 
-<div class="info-box">
-🌍 Languages : Tamil, English, Arabic (Reading Only)
-</div>
-
-<div class="info-box">
-🚀 Startup :
-<a href="https://citizenai.in" target="_blank">
-Citizen AI – citizenai.in
-</a>
-</div>
-
-<div class="info-box">
-💻 GitHub :
-<a href="https://github.com/shameera08" target="_blank">
-Visit GitHub Profile
-</a>
-</div>
-
-<div class="info-box">
-🔗 LinkedIn :
-<a href="https://www.linkedin.com/in/shameera-zafer-58a629291" target="_blank">
-Visit LinkedIn Profile
-</a>
-</div>
-
-<p class="about-text">
-
-Co-Founder of Citizen AI, a creative and technology studio that helps small businesses,
-women entrepreneurs and student founders across India grow online. I build websites,
-design brands and social media creatives, and edit videos for our clients.
-
-Creative and detail-oriented Computer Science Engineering student passionate about 
-UI/UX Design, Frontend Development, Artificial Intelligence and modern web technologies.
-
-Focused on building responsive and visually attractive digital experiences using modern UI trends,
-clean layouts and interactive user interfaces. Skilled in HTML, CSS, JavaScript, Figma and frontend development.
-
-Passionate about creating beautiful mobile application UI designs, responsive websites,
-travel apps, AI-based systems and interactive digital products.
-
-</p>
-
-</div>
-
+    <div class="stats">
+        <div class="glass stat reveal"><h3 data-count="4">0</h3><p>Clients Served</p></div>
+        <div class="glass stat reveal d1"><h3 data-count="6">0</h3><p>Live Works</p></div>
+        <div class="glass stat reveal d2"><h3 data-count="3">0</h3><p>UI/UX App Designs</p></div>
+        <div class="glass stat reveal d3"><h3 data-count="8.13" data-dec="2">0</h3><p>CGPA</p></div>
+    </div>
 </section>
 
 <!-- SKILLS -->
+<section class="block" id="skills">
+    <div class="eyebrow reveal">Skills</div>
+    <h2 class="title reveal">What I <em>bring</em> to the table</h2>
 
-<section>
+    <div class="skill-groups">
+        <div class="glass skill-group reveal">
+            <h3>💻 Development</h3>
+            <div class="tags">
+                <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span>
+                <span class="tag">Frontend Development</span><span class="tag">Responsive Design</span>
+                <span class="tag">Node.js</span><span class="tag">GitHub</span>
+            </div>
+        </div>
 
-<h1 class="section-title">Technical Skills</h1>
+        <div class="glass skill-group reveal d1">
+            <h3>🎨 Design & Creative</h3>
+            <div class="tags">
+                <span class="tag">UI/UX Design</span><span class="tag">Figma</span><span class="tag">Graphic Design</span>
+                <span class="tag">Branding & Logo Design</span><span class="tag">Canva</span>
+                <span class="tag">Video Editing</span><span class="tag">Content Creation</span>
+                <span class="tag">Social Media Creatives</span>
+            </div>
+        </div>
 
-<div class="skills">
-
-<div class="skill">HTML5</div>
-<div class="skill">CSS3</div>
-<div class="skill">JavaScript</div>
-<div class="skill">UI/UX Design</div>
-<div class="skill">Frontend Development</div>
-<div class="skill">Responsive Design</div>
-<div class="skill">Node.js</div>
-<div class="skill">GitHub</div>
-<div class="skill">Figma</div>
-<div class="skill">AI Tools</div>
-<div class="skill">Prompt Engineering</div>
-<div class="skill">Graphic Design</div>
-<div class="skill">Branding & Logo Design</div>
-<div class="skill">Video Editing</div>
-<div class="skill">Canva</div>
-<div class="skill">Social Media Creatives</div>
-
-</div>
-
-</section>
-
-<!-- EDUCATION -->
-
-<section>
-
-<h1 class="section-title">Education</h1>
-
-<div class="project-card">
-
-<div style="text-align:center;margin-bottom:30px;">
-
-<img src="chettinad.png"
-style="
-width:130px;
-height:130px;
-object-fit:cover;
-border-radius:25px;
-border:3px solid #3FD69A;
-padding:10px;
-background:white;
-">
-
-</div>
-
-<div class="project-title">
-
-<h2>Chettinad College of Engineering and Technology</h2>
-
-<p>
-Bachelor of Engineering in Computer Science and Engineering (2023 – 2027)
-</p>
-
-<p>
-Currently Pursuing 7th Semester with CGPA : 8.13
-</p>
-
-<p>
-Focused on UI/UX Design, Frontend Development,
-Artificial Intelligence and Web Technologies.
-</p>
-
-</div>
-
-</div>
-
+        <div class="glass skill-group reveal d2">
+            <h3>🤖 AI & Soft Skills</h3>
+            <div class="tags">
+                <span class="tag">AI Tools</span><span class="tag">Prompt Engineering</span><span class="tag">AI Animation</span>
+                <span class="tag">Communication</span><span class="tag">Problem Solving</span><span class="tag">Creativity</span>
+                <span class="tag">Team Collaboration</span><span class="tag">Visual Thinking</span>
+                <span class="tag">Adaptability</span><span class="tag">Quick Learning</span><span class="tag">Time Management</span>
+            </div>
+        </div>
+    </div>
 </section>
 
 <!-- EXPERIENCE -->
+<section class="block" id="experience">
+    <div class="eyebrow reveal">Experience</div>
+    <h2 class="title reveal">My <em>journey</em> so far</h2>
 
-<section>
+    <div class="timeline">
+        <div class="glass t-item reveal">
+            <span class="t-date">Aug 2026 – Present</span>
+            <h3>Co-Founder – Citizen AI</h3>
+            <p class="sub">Creative & Technology Studio · We Create, You Grow.</p>
+            <ul>
+                <li><strong>Websites :</strong> Design, build and deploy responsive business websites, including the Citizen AI studio website (citizenai.in).</li>
+                <li><strong>Design :</strong> Logos, brand identity, social media creatives, posters and UI/UX mockups.</li>
+                <li><strong>Video Editing & Content :</strong> Instagram reels, promo videos, AI animation, project demos, audio cleanup and HD exports.</li>
+                <li><strong>Client Handling :</strong> Requirement gathering through to final delivery.</li>
+                <li><strong>Clients :</strong> Learn to Success 365, JS Testing Academy, C2TA, Saravana Arisi Mandi.</li>
+            </ul>
+        </div>
 
-<h1 class="section-title">Experience</h1>
+        <div class="glass t-item reveal">
+            <span class="t-date">Internship</span>
+            <h3>IBM Naan Mudhalvan Internship</h3>
+            <p class="sub">NodeJS & REST API Development</p>
+            <ul>
+                <li>Completed internship focused on NodeJS and REST API development.</li>
+                <li>Gained practical knowledge in backend development, API integration, server-side programming and real-world web application concepts.</li>
+            </ul>
+        </div>
+    </div>
+</section>
 
-<div class="project-card">
+<!-- LIVE WORK -->
+<section class="block" id="work">
+    <div class="eyebrow reveal">Live Work</div>
+    <h2 class="title reveal">Client work that is <em>live</em></h2>
 
-<div class="project-title">
+    <div class="work-grid">
+        <a href="https://citizenai.in" target="_blank" class="glass work-card reveal">
+            <span class="live"><span class="dot"></span> Live</span>
+            <div class="type">Website · Design & Development</div>
+            <h3>Citizen AI – Studio Website</h3>
+            <p>Official website of Citizen AI. Designed, developed and deployed with a custom domain.</p>
+            <span class="go">Visit Site <span>→</span></span>
+        </a>
 
-<span class="role-tag">Aug 2026 – Present</span>
+        <a href="https://learntosuccess365.in" target="_blank" class="glass work-card reveal d1">
+            <span class="live"><span class="dot"></span> Live</span>
+            <div class="type">Website · Client Project</div>
+            <h3>Learn to Success 365</h3>
+            <p>Website for a CAD/CAE online training platform, built to present courses, training details and enquiry options clearly.</p>
+            <span class="go">Visit Site <span>→</span></span>
+        </a>
 
-<h2>Co-Founder – Citizen AI</h2>
+        <a href="https://citizenai.in/work/js-testing-academy" target="_blank" class="glass work-card reveal d2">
+            <span class="live"><span class="dot"></span> Live</span>
+            <div class="type">AI Promo Videos · Creatives</div>
+            <h3>JS Testing Academy</h3>
+            <p>AI animation promotional videos and creatives for JS Testing Academy, Salem.</p>
+            <span class="go">View Work <span>→</span></span>
+        </a>
 
-<p>
-Creative & Technology Studio · We Create, You Grow.
-</p>
+        <a href="https://citizenai.in/work/c2ta" target="_blank" class="glass work-card reveal">
+            <span class="live"><span class="dot"></span> Live</span>
+            <div class="type">AI Promotional Video</div>
+            <h3>C2TA – Change2Test Automation</h3>
+            <p>AI-produced promotional video for C2TA, a test automation company in Salem.</p>
+            <span class="go">View Work <span>→</span></span>
+        </a>
 
-</div>
+        <a href="https://citizenai.in/series" target="_blank" class="glass work-card reveal d1">
+            <span class="live"><span class="dot"></span> Live</span>
+            <div class="type">AI Animation · Content Creation</div>
+            <h3>Citizen AI – AI Animation Series</h3>
+            <p>AI animation stories and series, created for the Citizen AI YouTube channel and Instagram.</p>
+            <span class="go">Watch Series <span>→</span></span>
+        </a>
 
-<ul class="exp-list">
-<li><strong>Websites :</strong> Design, build and deploy responsive business websites, including the Citizen AI studio website (citizenai.in).</li>
-<li><strong>Design :</strong> Logos, brand identity, social media creatives, posters and UI/UX mockups.</li>
-<li><strong>Video Editing :</strong> Instagram reels, promo videos, project demos, audio cleanup and HD exports.</li>
-<li><strong>Client Handling :</strong> Requirement gathering through to final delivery.</li>
-<li><strong>Clients :</strong> Learn to Success 365, JS Testing Academy, C2TA, Saravana Arisi Mandi.</li>
-</ul>
+        <a href="https://safesignal-flax.vercel.app" target="_blank" class="glass work-card reveal d2">
+            <span class="live"><span class="dot"></span> Live</span>
+            <div class="type">Web App · DoraHacks 2.0</div>
+            <h3>SafeSignal – Community SOS Tool</h3>
+            <p>Location-based SOS reporting and real-time chat platform with Celery/Redis background tasks.</p>
+            <span class="go">Live Demo <span>→</span></span>
+        </a>
+    </div>
+</section>
 
-<div style="text-align:center;">
-<a class="btn-link" href="https://citizenai.in" target="_blank">Visit Citizen AI</a>
-<a class="btn-link" href="https://learntosuccess365.in" target="_blank">Learn to Success 365</a>
-</div>
+<!-- EDUCATION -->
+<section class="block" id="education">
+    <div class="eyebrow reveal">Education</div>
+    <h2 class="title reveal">Where I <em>learn</em></h2>
 
-</div>
+    <div class="glass edu reveal">
+        <img src="chettinad.png" alt="Chettinad College">
+        <div>
+            <h3>Chettinad College of Engineering and Technology</h3>
+            <p>Bachelor of Engineering in Computer Science and Engineering (2023 – 2027)</p>
+            <p>Currently Pursuing 7th Semester with CGPA : 8.13</p>
+            <p>Focused on UI/UX Design, Frontend Development, Artificial Intelligence and Web Technologies.</p>
+        </div>
+    </div>
 
-<div class="project-card">
-
-<div class="project-title">
-
-<h2>IBM Naan Mudhalvan Internship</h2>
-
-<p>
-
-Completed internship focused on NodeJS and REST API development.
-Gained practical knowledge in backend development, API integration,
-server-side programming and real-world web application concepts.
-
-</p>
-
-</div>
-
-</div>
-
+    <div class="school">
+        <div class="glass reveal"><h4>HSC – TNPL Matriculation Hr. Sec. School</h4><p>2023 · <b>73.67%</b></p></div>
+        <div class="glass reveal d1"><h4>SSLC – TNPL Matriculation Hr. Sec. School</h4><p>2022 · <b>85%</b></p></div>
+    </div>
 </section>
 
 <!-- PROJECTS -->
+<section class="block" id="projects">
+    <div class="eyebrow reveal">Projects</div>
+    <h2 class="title reveal">Selected <em>projects</em></h2>
 
-<section>
+    <h3 class="sub-title reveal">AI & Full-Stack Projects</h3>
+    <div class="code-grid">
 
-<h1 class="section-title">Projects</h1>
+        <div class="glass code-card reveal">
+            <div class="status">Final Year Project · In Progress</div>
+            <h3>Smart Hospital AI – Multi-Agent Healthcare Platform</h3>
+            <p>Multi-agent platform with patient and doctor apps (32 Flutter screens), an admin command center,
+            an AI Health Risk Scoring module and a Doctor Co-Pilot that generates clinical notes.</p>
+            <div class="stack"><span>FastAPI</span><span>PostgreSQL</span><span>Next.js</span><span>Flutter</span><span>LangGraph</span><span>Gemini API</span><span>n8n</span></div>
+        </div>
 
-<!-- RESCUE AI -->
+        <div class="glass code-card reveal d1">
+            <div class="status">Build with Gemini XPRIZE</div>
+            <h3>MAYA – AI Business Growth Agent</h3>
+            <p>Full-stack AI agent automating lead prioritization and marketing content for small businesses;
+            deployed on Vercel and Render.</p>
+            <div class="stack"><span>React</span><span>Node.js</span><span>Express.js</span><span>Gemini API</span><span>Vercel</span><span>Render</span></div>
+            <div class="links"><a href="https://github.com/shameera08/-maya-app" target="_blank">GitHub ↗</a></div>
+        </div>
 
-<div class="project-card">
+        <div class="glass code-card reveal d2">
+            <div class="status">DoraHacks 2.0 · Live</div>
+            <h3>SafeSignal – Community SOS Reporting Tool</h3>
+            <p>Location-based SOS reporting and real-time chat platform with Celery/Redis background tasks.</p>
+            <div class="stack"><span>Django</span><span>React</span><span>Celery</span><span>Redis</span><span>Railway</span><span>Vercel</span></div>
+            <div class="links">
+                <a href="https://safesignal-flax.vercel.app" target="_blank">Live Demo ↗</a>
+                <a href="https://youtu.be/5e9dz-bnotU" target="_blank">Demo Video ↗</a>
+            </div>
+        </div>
 
-<div class="project-title">
+        <div class="glass code-card reveal">
+            <div class="status">Medverse 2026</div>
+            <h3>Smart Health Monitoring & Appointment System</h3>
+            <p>Three-role healthcare web app with a Gemini AI symptom checker, vitals tracking and appointment booking.</p>
+            <div class="stack"><span>Flask</span><span>SQLite</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Gemini API</span></div>
+            <div class="links"><a href="https://github.com/selenophile808/smart-health-monitoring-systems" target="_blank">GitHub ↗</a></div>
+        </div>
 
-<h2>RESCUE.AI – Smart Disaster Safety Platform</h2>
+    </div>
 
-<p>
-Smart disaster evacuation and emergency response platform with emergency alerts,
-live tracking, dashboard monitoring and disaster reporting system.
-</p>
+    <h3 class="sub-title reveal">UI/UX & Frontend Projects</h3>
 
-</div>
+    <div class="glass project reveal">
+        <div class="project-head">
+            <div>
+                <h3>RESCUE.AI – Smart Disaster Safety Platform</h3>
+                <p>Smart disaster evacuation and emergency response platform with emergency alerts,
+                live tracking, dashboard monitoring and disaster reporting system.</p>
+            </div>
+            <span class="num">01</span>
+        </div>
+        <div class="gallery">
+            <div class="shot"><img src="rescue.png" alt=""><h4>Emergency Alert Screen</h4></div>
+            <div class="shot"><img src="dashboard.png" alt=""><h4>Dashboard Interface</h4></div>
+            <div class="shot"><img src="map.png" alt=""><h4>Live Map Tracking</h4></div>
+        </div>
+    </div>
 
-<div class="gallery">
+    <div class="glass project reveal">
+        <div class="project-head">
+            <div>
+                <h3>Travel App UI Design</h3>
+                <p>Modern tourism mobile application UI designed using Figma with explore pages,
+                booking screens, destination details and responsive travel experience.</p>
+            </div>
+            <span class="num">02</span>
+        </div>
+        <div class="gallery">
+            <div class="shot"><img src="explore.png" alt=""><h4>Explore Screen</h4></div>
+            <div class="shot"><img src="about.png" alt=""><h4>About Destination</h4></div>
+            <div class="shot"><img src="details.png" alt=""><h4>Travel Details</h4></div>
+            <div class="shot"><img src="booking.png" alt=""><h4>Booking Interface</h4></div>
+        </div>
+        <div class="video-box">
+            <h4>Travel App Demo Video</h4>
+            <video controls autoplay muted loop playsinline>
+                <source src="portfolio-video.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
 
-<div class="gallery-item">
-<img src="rescue.png" alt="">
-<h3>Emergency Alert Screen</h3>
-</div>
-
-<div class="gallery-item">
-<img src="dashboard.png" alt="">
-<h3>Dashboard Interface</h3>
-</div>
-
-<div class="gallery-item">
-<img src="map.png" alt="">
-<h3>Live Map Tracking</h3>
-</div>
-
-</div>
-
-</div>
-
-<!-- TRAVEL APP -->
-
-<div class="project-card">
-
-<div class="project-title">
-
-<h2>Travel App UI Design</h2>
-
-<p>
-Modern tourism mobile application UI designed using Figma with explore pages,
-booking screens, destination details and responsive travel experience.
-</p>
-
-</div>
-
-<div class="gallery">
-
-<div class="gallery-item">
-<img src="explore.png" alt="">
-<h3>Explore Screen</h3>
-</div>
-
-<div class="gallery-item">
-<img src="about.png" alt="">
-<h3>About Destination</h3>
-</div>
-
-<div class="gallery-item">
-<img src="details.png" alt="">
-<h3>Travel Details</h3>
-</div>
-
-<div class="gallery-item">
-<img src="booking.png" alt="">
-<h3>Booking Interface</h3>
-</div>
-
-</div>
-
-<div class="video-box">
-
-<h3>Travel App Demo Video</h3>
-
-<video controls autoplay muted>
-<source src="portfolio-video.mp4" type="video/mp4">
-</video>
-
-</div>
-
-</div>
-
-<!-- GLOW APP -->
-
-<div class="project-card">
-
-<div class="project-title">
-
-<h2>Glow Beauty App UI Design</h2>
-
-<p>
-Modern skincare and beauty mobile application UI with elegant pastel design,
-beauty product pages and smooth user experience.
-</p>
-
-</div>
-
-<div class="gallery">
-
-<div class="gallery-item">
-<img src="glow.png" alt="">
-<h3>Glow Beauty Home UI</h3>
-</div>
-
-<div class="gallery-item">
-<img src="page.png" alt="">
-<h3>Beauty Product Page</h3>
-</div>
-
-</div>
-
-</div>
-
+    <div class="glass project reveal">
+        <div class="project-head">
+            <div>
+                <h3>Glow Beauty App UI Design</h3>
+                <p>Modern skincare and beauty mobile application UI with elegant pastel design,
+                beauty product pages and smooth user experience.</p>
+            </div>
+            <span class="num">03</span>
+        </div>
+        <div class="gallery">
+            <div class="shot"><img src="glow.png" alt=""><h4>Glow Beauty Home UI</h4></div>
+            <div class="shot"><img src="page.png" alt=""><h4>Beauty Product Page</h4></div>
+        </div>
+    </div>
 </section>
 
 <!-- CERTIFICATES -->
+<section class="block" id="certificates">
+    <div class="eyebrow reveal">Certificates</div>
+    <h2 class="title reveal">Certificates & <em>workshops</em></h2>
 
-<section>
-
-<h1 class="section-title">Certificates & Workshops</h1>
-
-<div class="certificates">
-
-<div class="cert-card">
-
-<img src="internship-certificate.jpg" alt="">
-
-<h3>IBM Internship Certificate</h3>
-
-<p>
-NodeJS and REST API Internship Completion Certificate.
-</p>
-
-</div>
-
-<div class="cert-card">
-
-<img src="n8n-certificate.jpg" alt="">
-
-<h3>N8N Automation Workshop</h3>
-
-<p>
-Automation workshop participation certificate.
-</p>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- SOFT SKILLS -->
-
-<section>
-
-<h1 class="section-title">Soft Skills</h1>
-
-<div class="skills">
-
-<div class="skill">Communication</div>
-<div class="skill">Problem Solving</div>
-<div class="skill">Creativity</div>
-<div class="skill">Team Collaboration</div>
-<div class="skill">Visual Thinking</div>
-<div class="skill">Adaptability</div>
-<div class="skill">Quick Learning</div>
-<div class="skill">Time Management</div>
-
-</div>
-
+    <div class="certs">
+        <div class="glass cert reveal">
+            <img src="internship-certificate.jpg" alt="">
+            <h3>IBM Internship Certificate</h3>
+            <p>NodeJS and REST API Internship Completion Certificate.</p>
+        </div>
+        <div class="glass cert reveal d1">
+            <img src="n8n-certificate.jpg" alt="">
+            <h3>N8N Automation Workshop</h3>
+            <p>Automation workshop participation certificate.</p>
+        </div>
+    </div>
 </section>
 
 <!-- CONTACT -->
+<section class="block" id="contact">
+    <div class="glass contact reveal">
+        <h2>Let's build something <em>amazing</em> together 🚀</h2>
+        <p>I’m the Co-Founder of Citizen AI. I create websites, brand designs, content
+        and videos that help businesses grow online. Let’s connect and build innovative projects together.</p>
 
-<section>
+        <div class="contact-grid">
+            <div class="info"><span class="ic">👩‍💻</span> Shameera Gurusheed Z</div>
+            <div class="info"><span class="ic">📧</span> shameerazafer@gmail.com</div>
+            <div class="info"><span class="ic">📱</span> +91 8072772884</div>
+            <div class="info"><span class="ic">📍</span> Karur, Tamil Nadu, India</div>
+        </div>
 
-<h1 class="section-title">Let's Build Something Amazing Together 🚀</h1>
-
-<div class="contact-box">
-
-<p>
-I’m the Co-Founder of Citizen AI. I create websites, brand designs
-and videos that help businesses grow online.
-Let’s connect and build innovative projects together.
-</p>
-
-<br>
-
-<p><strong>👩‍💻 Name :</strong> Shameera Gurusheed Z</p>
-
-<p><strong>📧 Email :</strong> shameerazafer@gmail.com</p>
-
-<p><strong>📱 Contact :</strong> +91 8072772884</p>
-
-<p><strong>📍 Location :</strong> Karur, Tamil Nadu, India</p>
-
-<p><strong>🚀 Startup :</strong> <a href="https://citizenai.in" target="_blank" style="color:#3FD69A;">Citizen AI – citizenai.in</a></p>
-
-</div>
-
+        <div class="btns" style="justify-content:center;">
+            <a href="mailto:shameerazafer@gmail.com" class="btn primary">Say Hello ✉️</a>
+            <a href="https://citizenai.in" target="_blank" class="btn ghost">Citizen AI</a>
+            <a href="https://www.linkedin.com/in/shameera-zafer-58a629291" target="_blank" class="btn ghost">LinkedIn</a>
+        </div>
+    </div>
 </section>
 
-<!-- FOOTER -->
+<footer>© 2026 Shameera Portfolio | Designed By Shameera</footer>
 
-<footer>
-© 2026 Shameera Portfolio | Designed By Shameera
-</footer>
+<button class="top-btn" id="topBtn" title="Back to top">↑</button>
+<div class="lightbox" id="lightbox"><img src="" alt=""></div>
 
 <script>
+/* THEME */
+const themeBtn=document.getElementById('themeBtn');
+themeBtn.onclick=()=>{
+    document.body.classList.toggle('light');
+    themeBtn.textContent=document.body.classList.contains('light')?'☀️':'🌙';
+};
 
-/* TOGGLE */
+/* MOBILE MENU */
+const navLinks=document.getElementById('navLinks');
+document.getElementById('menuBtn').onclick=()=>navLinks.classList.toggle('open');
+navLinks.querySelectorAll('a').forEach(a=>a.onclick=()=>navLinks.classList.remove('open'));
 
-function toggleMode(){
-document.body.classList.toggle("light");
-}
+/* TYPING */
+const words=['Co-Founder @ Citizen AI','Web Developer','UI/UX Designer','Graphic Designer','Video Editor','Content Creator'];
+let w=0,c=0,del=false;
+const typed=document.getElementById('typed');
+(function type(){
+    const word=words[w];
+    typed.textContent=word.slice(0,c);
+    if(!del&&c<word.length){c++;setTimeout(type,80);}
+    else if(!del){del=true;setTimeout(type,1400);}
+    else if(c>0){c--;setTimeout(type,40);}
+    else{del=false;w=(w+1)%words.length;setTimeout(type,300);}
+})();
 
-/* ANIMATION */
+/* REVEAL + COUNTERS */
+const io=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+        if(!e.isIntersecting)return;
+        e.target.classList.add('show');
+        const n=e.target.querySelector('[data-count]');
+        if(n&&!n.done){
+            n.done=true;
+            const end=parseFloat(n.dataset.count),dec=+(n.dataset.dec||0);
+            let t0=null;
+            const step=ts=>{
+                if(!t0)t0=ts;
+                const p=Math.min((ts-t0)/1500,1);
+                n.textContent=(end*p).toFixed(dec)+(dec?'':'+');
+                if(p<1)requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
+        }
+        io.unobserve(e.target);
+    });
+},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
-const cards = document.querySelectorAll('.gallery-item,.cert-card,.skill,.project-card');
+/* SCROLL PROGRESS + TOP BUTTON */
+const bar=document.getElementById('progress'),topBtn=document.getElementById('topBtn');
+window.addEventListener('scroll',()=>{
+    const h=document.documentElement;
+    bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+    topBtn.classList.toggle('show',h.scrollTop>600);
+});
+topBtn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
 
-window.addEventListener('scroll', reveal);
-
-function reveal(){
-
-cards.forEach(card=>{
-
-const windowHeight = window.innerHeight;
-const cardTop = card.getBoundingClientRect().top;
-const revealPoint = 100;
-
-if(cardTop < windowHeight - revealPoint){
-
-card.style.opacity = "1";
-card.style.transform = "translateY(0px)";
-
-}
-
+/* CARD SPOTLIGHT */
+document.querySelectorAll('.work-card').forEach(card=>{
+    card.addEventListener('mousemove',e=>{
+        const r=card.getBoundingClientRect();
+        card.style.setProperty('--mx',(e.clientX-r.left)+'px');
+        card.style.setProperty('--my',(e.clientY-r.top)+'px');
+    });
 });
 
-}
-
-cards.forEach(card=>{
-
-card.style.opacity = "0";
-card.style.transform = "translateY(50px)";
-card.style.transition = "0.7s";
-
+/* LIGHTBOX */
+const lb=document.getElementById('lightbox'),lbImg=lb.querySelector('img');
+document.querySelectorAll('.shot img,.cert img').forEach(img=>{
+    img.onclick=()=>{lbImg.src=img.src;lb.classList.add('open');};
 });
-
+lb.onclick=()=>lb.classList.remove('open');
 </script>
 
 </body>
